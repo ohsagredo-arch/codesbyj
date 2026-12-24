@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+/* COLORES: modo claro (también si el foro no indica modo) */
+.cpkrs2,
+body.day .cpkrs2 {
+    --cpk2-fondo: #e9e9e9;
+    --cpk2-titulo: #1c1c1c;
+    --cpk2-texto: #333333;
+    --cpk2-datos: #555555;
+    --cpk2-simbolo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(0 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(60 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(120 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(180 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(240 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(300 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3C/svg%3E");
+    --cpk2-marco: var(--marco, rgba(0, 0, 0, 0.6));
+    --cpk2-rango: var(--rango, var(--accent, #1c1c1c));
+}
+
+/* COLORES: modo oscuro */
+body.night .cpkrs2 {
+    --cpk2-fondo: #161616;
+    --cpk2-titulo: #f2f2f2;
+    --cpk2-texto: #d1d0d0;
+    --cpk2-datos: #a8a8a8;
+    --cpk2-marco: var(--marco, #f2f2f2);
+    --cpk2-rango: var(--rango, var(--accent, #f2f2f2));
+}
+
+/* RANGOS: añade la clase junto a cpkrs2, p. ej. class="cpkrs2 rango-seguridad" */
+.cpkrs2.rango-staff { --rango: #245030; }
+.cpkrs2.rango-ciudadanos { --rango: #7392b2; }
+.cpkrs2.rango-celebridades { --rango: #6d6287; }
+.cpkrs2.rango-sanidad { --rango: #87ad9c; }
+.cpkrs2.rango-seguridad { --rango: #733937; }
+.cpkrs2.rango-empresarios { --rango: #7e4263; }
+.cpkrs2.rango-criminales { --rango: #343a5c; }
+.cpkrs2.rango-pesca { --rango: #5e8f9d; }
+.cpkrs2.rango-refineria { --rango: #617161; }
+.cpkrs2.rango-sami { --rango: #b18c99; }
+.cpkrs2.rango-comercio { --rango: #bcb172; }
+.cpkrs2.rango-pnj { --rango: #b5c0ca; }
+.cpkrs2.rango-inactivos { --rango: #7d7d7d; }
+
+/* Mantiene el tono del rango, pero lo oscurece o aclara si no se leería sobre el fondo */
+@supports (color: oklab(from red l a b)) {
+    .cpkrs2,
+    body.day .cpkrs2 {
+        --cpk2-rango: oklab(from var(--rango, var(--accent, #1c1c1c)) min(l, 0.48) a b);
+    }
+    body.night .cpkrs2 {
+        --cpk2-rango: oklab(from var(--rango, var(--accent, #f2f2f2)) max(l, 0.68) a b);
+    }
+}
+
+.cpkrs2 {
+    box-sizing: border-box;
+    position: relative;
+    width: 400px;
+    max-width: calc(100% - 12px);
+    margin: 6px auto 42px;
+    padding: 40px 34px;
+    background-color: var(--cpk2-fondo);
+    outline: 1px solid var(--cpk2-marco);
+    outline-offset: 5px;
+}
+
+.cpkrs2 .cpkrs2-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 700;
+    font-synthesis: weight;
+    -webkit-text-stroke: 0.6px currentColor; /* refuerza la negrita */
+    line-height: 0.94;
+    text-wrap: balance;
+    letter-spacing: 0.2px;
+    text-align: center;
+    text-transform: lowercase;
+    overflow-wrap: break-word;
+    color: var(--cpk2-rango);
+}
+
+/* DATOS: lugar, fecha, hora y con quién */
+.cpkrs2 .cpkrs2-dts {
+    margin-top: 6px;
+    font-family: 'Instrument Serif', serif;
+    text-wrap: balance;
+    font-size: 12.5px;
+    line-height: 1.4;
+    letter-spacing: 0.4px;
+    text-align: center;
+    color: var(--cpk2-datos);
+}
+
+/* Lugar: cursiva, algo más grande y destacado */
+.cpkrs2 .cpkrs2-dts > span:first-child {
+    font-size: 13.5px;
+    font-style: italic;
+    letter-spacing: 0;
+    color: var(--cpk2-titulo);
+}
+
+/* "con": cursiva */
+.cpkrs2 .cpkrs2-dts > span:last-child {
+    font-style: italic;
+}
+
+/* Separadores */
+.cpkrs2 .cpkrs2-dts > span:not(:last-child)::after {
+    content: "  /  ";
+    font-size: 12.5px;
+    font-style: normal;
+    white-space: pre-wrap;
+    color: var(--cpk2-rango);
+}
+
+/* Mención a la persona: Poppins y color del rango */
+.cpkrs2 .cpkrs2-dts b,
+.cpkrs2 .cpkrs2-dts a,
+.cpkrs2 .cpkrs2-dts a * {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-decoration: none;
+    color: var(--cpk2-rango) !important;
+}
+
+.cpkrs2 .cpkrs2-text {
+    padding-top: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    line-height: 1.6;
+    text-align: left;
+    color: var(--cpk2-texto);
+}
+
+/* LETRA CAPITAL. Para quitarla en un post: class="cpkrs2-text sin-capital" */
+.cpkrs2 .cpkrs2-text:not(.sin-capital)::first-letter {
+    float: left;
+    margin: 4px 7px 0 0;
+    font-family: 'Instrument Serif', serif;
+    font-size: 70px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 52px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--cpk2-rango);
+}
+
+/* CURSIVA y SUBRAYADO: Instrument Serif */
+.cpkrs2 .cpkrs2-text i,
+.cpkrs2 .cpkrs2-text em,
+.cpkrs2 .cpkrs2-text u {
+    font-family: 'Instrument Serif', serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.cpkrs2 .cpkrs2-text i,
+.cpkrs2 .cpkrs2-text em {
+    font-style: italic;
+}
+
+.cpkrs2 .cpkrs2-text u {
+    font-style: normal;
+    letter-spacing: 0.8px;
+    text-decoration: underline 2px var(--cpk2-rango);
+    text-underline-offset: 4px;
+}
+
+/* NEGRITA: color del rango */
+.cpkrs2 .cpkrs2-text b,
+.cpkrs2 .cpkrs2-text strong {
+    font-weight: 600;
+    color: var(--cpk2-rango);
+}
+
+/* Cursiva + negrita: solo cambia el color */
+.cpkrs2 .cpkrs2-text :is(i, em) :is(b, strong) {
+    font-weight: 400;
+}
+
+/* Subrayado + negrita, en cualquier orden: Instrument Serif en negrita.
+   La fuente no trae negrita propia, así que la genera el navegador */
+.cpkrs2 .cpkrs2-text u :is(b, strong),
+.cpkrs2 .cpkrs2-text :is(b, strong) u {
+    font-weight: 700;
+    font-synthesis: weight;
+}
+
+/* ORNAMENTOS: símbolo entre dos líneas, en el color del rango */
+.cpkrs2 .cpkrs2-dts::after,
+.cpkrs2::after {
+    content: "";
+    display: block;
+    background-color: var(--cpk2-rango);
+}
+
+/* Bajo los datos */
+.cpkrs2 .cpkrs2-dts::after {
+    height: 12px;
+    margin-top: 18px;
+    -webkit-mask:
+        var(--cpk2-simbolo) center / 11px 11px no-repeat,
+        linear-gradient(#000, #000) left center / calc(50% - 14px) 1px no-repeat,
+        linear-gradient(#000, #000) right center / calc(50% - 14px) 1px no-repeat;
+    mask:
+        var(--cpk2-simbolo) center / 11px 11px no-repeat,
+        linear-gradient(#000, #000) left center / calc(50% - 14px) 1px no-repeat,
+        linear-gradient(#000, #000) right center / calc(50% - 14px) 1px no-repeat;
+}
+
+/* Cierre del post */
+.cpkrs2::after {
+    clear: both;
+    width: 130px;
+    height: 20px;
+    margin: 32px auto 0;
+    -webkit-mask:
+        var(--cpk2-simbolo) center / 19px 19px no-repeat,
+        linear-gradient(#000, #000) left center / calc(50% - 20px) 1px no-repeat,
+        linear-gradient(#000, #000) right center / calc(50% - 20px) 1px no-repeat;
+    mask:
+        var(--cpk2-simbolo) center / 19px 19px no-repeat,
+        linear-gradient(#000, #000) left center / calc(50% - 20px) 1px no-repeat,
+        linear-gradient(#000, #000) right center / calc(50% - 20px) 1px no-repeat;
+}
+
+/* FIRMA: fuera del marco, debajo de la plantilla */
+.cpkrs2::before {
+    content: "@byj";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: var(--cpk2-datos);
+}
+
+/* MÓVIL: más espacio útil y "con" en su propia línea */
+@media (max-width: 440px) {
+    .cpkrs2 { padding: 36px 22px; }
+    .cpkrs2 .cpkrs2-dts > span:last-child { display: block; }
+    .cpkrs2 .cpkrs2-dts > span:nth-last-child(2)::after { content: none; }
+}
