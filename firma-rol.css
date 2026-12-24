@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500&display=swap');
+
+/* MODO CLARO: margen blanco y contorno negro */
+.cpkfirma,
+body.day .cpkfirma {
+    --cpkf-margen: #ffffff;
+    --cpkf-contorno: #1c1c1c;
+}
+
+/* MODO OSCURO: se invierte, margen negro y contorno blanco */
+body.night .cpkfirma {
+    --cpkf-margen: #161616;
+    --cpkf-contorno: #f2f2f2;
+}
+
+/* RANGOS */
+.cpkfirma.rango-staff { --rango: #245030; }
+.cpkfirma.rango-ciudadanos { --rango: #7392b2; }
+.cpkfirma.rango-celebridades { --rango: #6d6287; }
+.cpkfirma.rango-sanidad { --rango: #87ad9c; }
+.cpkfirma.rango-seguridad { --rango: #733937; }
+.cpkfirma.rango-empresarios { --rango: #7e4263; }
+.cpkfirma.rango-criminales { --rango: #343a5c; }
+.cpkfirma.rango-pesca { --rango: #5e8f9d; }
+.cpkfirma.rango-refineria { --rango: #617161; }
+.cpkfirma.rango-sami { --rango: #b18c99; }
+.cpkfirma.rango-comercio { --rango: #bcb172; }
+.cpkfirma.rango-pnj { --rango: #b5c0ca; }
+.cpkfirma.rango-inactivos { --rango: #7d7d7d; }
+
+.cpkfirma {
+    --cpkf-rango: var(--rango, var(--accent, #733937));
+    --cpkf-letra: #f6f1ec;
+    --cpkf-simbolo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(0 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(60 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(120 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(180 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(240 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3Cpath transform='rotate(300 12 12)' d='M12 11.2C10.9 8 9.7 5.4 10.1 3.2A1.95 1.95 0 0 1 13.9 3.2C14.3 5.4 13.1 8 12 11.2Z'/%3E%3C/svg%3E");
+}
+
+/* Oscurece solo los rangos claros, para que la frase se lea encima */
+@supports (color: oklab(from red l a b)) {
+    .cpkfirma {
+        --cpkf-rango: oklab(from var(--rango, var(--accent, #733937)) min(l, 0.5) a b);
+    }
+}
+
+/* MARCO: fondo del rango, margen y contorno */
+.cpkfirma {
+    box-sizing: border-box;
+    position: relative;
+    width: 240px;
+    height: 290px;
+    max-width: calc(100% - 4px);
+    margin: 12px auto;
+    padding: 12px;
+    overflow: hidden;
+    background: var(--cpkf-rango);
+    background-clip: padding-box;
+    border: 5px solid var(--cpkf-margen);
+    border-radius: 12px;
+    box-shadow: 0 0 0 2px var(--cpkf-contorno);
+    text-align: center;
+    line-height: 1;
+}
+
+/* FOTO */
+.cpkfirma img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transition: height .6s cubic-bezier(.65, 0, .2, 1);
+}
+
+/* TEXTO: escondido debajo de la foto */
+.cpkfirma-texto {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--cpkf-letra);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .25s ease, transform .45s ease;
+    pointer-events: none;
+}
+
+.cpkfirma-texto::before {
+    content: "";
+    flex: none;
+    width: 100%;
+    height: 12px;
+    background: var(--cpkf-letra);
+    -webkit-mask:
+        var(--cpkf-simbolo) center / 11px 11px no-repeat,
+        linear-gradient(#000, #000) left center / calc(50% - 13px) 1px no-repeat,
+        linear-gradient(#000, #000) right center / calc(50% - 13px) 1px no-repeat;
+    mask:
+        var(--cpkf-simbolo) center / 11px 11px no-repeat,
+        linear-gradient(#000, #000) left center / calc(50% - 13px) 1px no-repeat,
+        linear-gradient(#000, #000) right center / calc(50% - 13px) 1px no-repeat;
+    transform: scaleX(.2);
+    transition: transform .6s cubic-bezier(.65, 0, .2, 1);
+}
+
+.cpkfirma .cpkfirma-frase {
+    font-family: 'Instrument Serif', serif;
+    font-size: 23px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: .95;
+    text-transform: lowercase;
+    text-wrap: balance;
+    color: var(--cpkf-letra) !important;
+}
+
+.cpkfirma .cpkfirma-nombre {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    color: var(--cpkf-letra) !important;
+}
+
+/* EFECTO: al pasar el ratón, o al tocar en móvil */
+.cpkfirma:hover img,
+.cpkfirma:focus img {
+    height: 62% !important;
+}
+
+.cpkfirma:hover .cpkfirma-texto,
+.cpkfirma:focus .cpkfirma-texto {
+    opacity: 1;
+    transform: none;
+    transition-delay: .25s;
+}
+
+.cpkfirma:hover .cpkfirma-texto::before,
+.cpkfirma:focus .cpkfirma-texto::before {
+    transform: none;
+    transition-delay: .2s;
+}
+
+.cpkfirma:focus { outline: none; }
+.cpkfirma:focus-visible { outline: 2px solid var(--cpkf-contorno); outline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cpkfirma img,
+    .cpkfirma-texto,
+    .cpkfirma-texto::before { transition: none; }
+}
