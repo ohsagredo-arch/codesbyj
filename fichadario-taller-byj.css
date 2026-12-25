@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Familjen+Grotesk:wght@400..700&display=swap');
+
+/* COLORES: modo claro */
+#sempiternus-expediente .ta {
+    --rt: #6d6287;
+    --fuerte: #1c1c1c;
+    --linea: rgba(0, 0, 0, .28);
+    --caja: var(--bckg-2, #e9e9e9);
+    --hilo: repeating-linear-gradient(to bottom, var(--rt) 0 8px, transparent 8px 13px);
+}
+
+/* COLORES: modo oscuro */
+body.night #sempiternus-expediente .ta {
+    --rt: #a99dc8;
+    --fuerte: #ececec;
+    --linea: rgba(255, 255, 255, .27);
+    --caja: var(--bckg-2, #151515);
+}
+
+#sempiternus-expediente .ta {
+    text-align: left !important;
+    hyphens: manual !important;
+}
+
+#sempiternus-expediente .ta p {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    text-align: left !important;
+    text-wrap: pretty;
+}
+
+/* NEGRITA: subrayado de pespunte */
+#sempiternus-expediente .ta b {
+    font-weight: 500 !important;
+    color: var(--fuerte) !important;
+    text-decoration: underline dashed 1px var(--rt) !important;
+    text-underline-offset: 4px !important;
+}
+
+/* ETIQUETA DE CUIDADOS */
+#sempiternus-expediente .ta .ta-e {
+    display: grid !important;
+    grid-template-columns: 1fr 1.15fr !important;
+    gap: 20px !important;
+    align-items: center !important;
+    margin: 0 0 26px !important;
+    padding: 18px 20px !important;
+    border-radius: 3px !important;
+    outline: 1.5px dashed rgba(255, 255, 255, .55) !important;
+    outline-offset: -7px !important;
+    background: #6d6287 !important;
+    color: #fff !important;
+}
+
+#sempiternus-expediente .ta .ta-n {
+    font-family: 'Familjen Grotesk', sans-serif !important;
+    font-size: 27px !important;
+    font-weight: 600 !important;
+    line-height: .98 !important;
+    letter-spacing: -.6px !important;
+    color: #fff !important;
+}
+
+#sempiternus-expediente .ta .ta-m {
+    font-family: 'DM Mono', monospace !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+    color: #fff !important;
+}
+
+#sempiternus-expediente .ta .ta-n + .ta-m {
+    margin-top: 9px !important;
+}
+
+/* HISTORIA: el hilo se cose al bajar */
+#sempiternus-expediente .ta .ta-h {
+    position: relative !important;
+    padding-left: 32px !important;
+}
+
+#sempiternus-expediente .ta .ta-h::before,
+#sempiternus-expediente .ta .ta-h::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 6px !important;
+    top: 4px !important;
+    bottom: 4px !important;
+    width: 2px !important;
+    background: var(--hilo) !important;
+}
+
+#sempiternus-expediente .ta .ta-h::before {
+    opacity: .28;
+}
+
+@supports (animation-timeline: scroll()) {
+    #sempiternus-expediente .ta .ta-h::after {
+        animation: ta-cose linear both;
+        animation-timeline: scroll(nearest block);
+    }
+}
+
+@keyframes ta-cose {
+    from { clip-path: inset(0 0 calc(100% - 60px) 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+#sempiternus-expediente .ta section {
+    margin: 0 !important;
+    padding: 0 0 16px !important;
+}
+
+/* Título de cada pieza, con su piquete en la costura */
+#sempiternus-expediente .ta .ta-t {
+    position: relative !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    margin: 0 0 9px !important;
+    font-family: 'Familjen Grotesk', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.4px !important;
+    color: var(--fuerte) !important;
+}
+
+#sempiternus-expediente .ta .ta-h .ta-t::before {
+    content: "" !important;
+    position: absolute !important;
+    left: -31px !important;
+    top: 4px !important;
+    z-index: 1 !important;
+    width: 13px !important;
+    height: 15px !important;
+    background: var(--rt) !important;
+    box-shadow: none !important;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+#sempiternus-expediente .ta .ta-t span {
+    font-family: 'DM Mono', monospace !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    color: var(--rt) !important;
+}
+
+/* PATRÓN DEL MAILLOT */
+#sempiternus-expediente .ta .ta-p {
+    position: relative !important;
+    height: 222px !important;
+    max-width: 523px !important;
+    margin: 0 auto 8px !important;
+}
+
+#sempiternus-expediente .ta .ta-p::before,
+#sempiternus-expediente .ta .ta-p::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 0 !important;
+    width: 200px !important;
+    height: 220px !important;
+    margin-left: -100px !important;
+}
+
+#sempiternus-expediente .ta .ta-p::before {
+    background: var(--fuerte) !important;
+    --pieza: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M72 12C74 38 126 38 128 12L146 14C141 42 145 66 160 82C152 108 150 134 157 160C138 168 118 186 113 208H87C82 186 62 168 43 160C50 134 48 108 40 82C55 66 59 42 54 14Z'/%3E%3Cpath stroke-width='1' stroke-dasharray='4 3' d='M68 18C72 45 128 45 132 18L140 19C136 45 141 67 153 83C146 108 144 132 150 156C131 165 113 181 107 202H93C87 181 69 165 50 156C56 132 54 108 47 83C59 67 64 45 60 19Z'/%3E%3Cpath stroke-width='1' d='M186 12V208M181 12H191M181 208H191'/%3E%3C/svg%3E");
+    -webkit-mask: var(--pieza) center / contain no-repeat;
+    mask: var(--pieza) center / contain no-repeat;
+}
+
+/* La costura central, que se desvía, y la anguila */
+#sempiternus-expediente .ta .ta-p::after {
+    background: var(--rt) !important;
+    --costura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='2.2' stroke-dasharray='6 5' d='M100 40V68C100 86 109 92 109 108S100 132 100 150V200'/%3E%3Cpath stroke-width='1.8' d='M62 154C65 149 68 149 70 153S75 157 78 152'/%3E%3C/svg%3E");
+    -webkit-mask: var(--costura) center / contain no-repeat;
+    mask: var(--costura) center / contain no-repeat;
+}
+
+/* Anotaciones del patrón */
+#sempiternus-expediente .ta .ta-c {
+    position: absolute !important;
+    width: 128px !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+}
+
+#sempiternus-expediente .ta .ta-c strong {
+    display: block !important;
+    margin-bottom: 2px !important;
+    font-family: 'Familjen Grotesk', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    color: var(--fuerte) !important;
+}
+
+#sempiternus-expediente .ta .ta-c::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: 1 !important;
+    top: 9px !important;
+    height: 1px !important;
+    background: var(--linea) !important;
+}
+
+#sempiternus-expediente .ta .ta-c1 { left: 0 !important; top: 99px !important; }
+#sempiternus-expediente .ta .ta-c1::after { left: 58px !important; width: calc(50% + 142px) !important; }
+#sempiternus-expediente .ta .ta-c2 { left: 0 !important; top: 146px !important; }
+#sempiternus-expediente .ta .ta-c2::after { left: 52px !important; width: 168px !important; }
+#sempiternus-expediente .ta .ta-c3 { right: 0 !important; top: 30px !important; }
+#sempiternus-expediente .ta .ta-c3::after { right: 133px !important; width: 38px !important; }
+#sempiternus-expediente .ta .ta-c4 { right: 0 !important; top: 126px !important; }
+#sempiternus-expediente .ta .ta-c4::after { right: 133px !important; width: 78px !important; }
+
+/* APARTADOS: borde cortado con tijera de zigzag */
+#sempiternus-expediente .ta .ta-g {
+    position: relative !important;
+    padding: 28px 0 10px !important;
+}
+
+#sempiternus-expediente .ta .ta-g::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 8px !important;
+    height: 6px !important;
+    background: var(--linea) !important;
+    --zigzag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M0 5L5 1L10 5'/%3E%3C/svg%3E");
+    -webkit-mask: var(--zigzag) 0 0 / 10px 6px repeat-x;
+    mask: var(--zigzag) 0 0 / 10px 6px repeat-x;
+}
+
+#sempiternus-expediente .ta .ta-g:hover::before {
+    background: var(--rt) !important;
+    animation: ta-corta .5s linear infinite;
+}
+
+@keyframes ta-corta {
+    to { -webkit-mask-position: 10px 0; mask-position: 10px 0; }
+}
+
+#sempiternus-expediente .ta .ta-d {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    column-gap: 26px !important;
+}
+
+#sempiternus-expediente .ta .ta-d p:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+}
+
+/* BARRA DE SCROLL */
+#sempiternus-expediente .sempt-expt-x:has(> .ta)::-webkit-scrollbar-thumb {
+    background: #6d6287 !important;
+}
+
+/* SELECCIÓN CON EL RATÓN */
+#sempiternus-expediente .ta *::selection {
+    background: var(--rt) !important;
+    color: var(--caja) !important;
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+    #sempiternus-expediente .ta .ta-e,
+    #sempiternus-expediente .ta .ta-d { grid-template-columns: 1fr !important; }
+    #sempiternus-expediente .ta .ta-e { gap: 12px !important; }
+    #sempiternus-expediente .ta .ta-h { padding-left: 26px !important; }
+    #sempiternus-expediente .ta .ta-h .ta-t::before { left: -25px !important; }
+    #sempiternus-expediente .ta .ta-p {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px 16px !important;
+        height: auto !important;
+        padding-top: 232px !important;
+    }
+    #sempiternus-expediente .ta .ta-c { position: static !important; width: auto !important; }
+    #sempiternus-expediente .ta .ta-c::after { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sempiternus-expediente .ta *,
+    #sempiternus-expediente .ta *::before,
+    #sempiternus-expediente .ta *::after { animation: none !important; }
+}
