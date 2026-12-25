@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+/* COLOR DEL RANGO: modo claro */
+#sempiternus-expediente {
+    --rt: #733937;
+}
+
+/* COLOR DEL RANGO: modo oscuro */
+body.night #sempiternus-expediente {
+    --rt: #c68480;
+}
+
+/* CUERPO: usa la tipografía de la ficha */
+#sempiternus-expediente .byj {
+    text-align: justify !important;
+    hyphens: auto !important;
+}
+
+#sempiternus-expediente .byj p {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+}
+
+/* TÍTULO PRINCIPAL */
+#sempiternus-expediente .byj .byj-t {
+    margin: 8px 0 0 !important;
+    font-family: 'Instrument Serif',serif !important;
+    font-size: 32px !important;
+    font-style: italic !important;
+    font-weight: 700 !important;
+    line-height: .95 !important;
+    text-align: center !important;
+    text-transform: lowercase !important;
+    -webkit-text-stroke: .5px currentColor !important;
+    color: var(--rt) !important;
+}
+
+/* LÍNEA CON ASTERISCO */
+#sempiternus-expediente .byj .byj-l {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 14px 0 20px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    color: var(--rt) !important;
+}
+
+#sempiternus-expediente .byj .byj-l s {
+    flex: 1 !important;
+    height: 1px !important;
+    background: var(--rt) !important;
+    text-decoration: none !important;
+}
+
+/* CIERRE */
+#sempiternus-expediente .byj .byj-c {
+    width: 130px !important;
+    margin: 22px auto 8px !important;
+}
+
+/* LETRA CAPITAL */
+#sempiternus-expediente .byj .byj-1::first-letter {
+    float: left !important;
+    margin: 4px 7px 0 0 !important;
+    font-family: 'Instrument Serif',serif !important;
+    font-size: 65px !important;
+    font-weight: 400 !important;
+    line-height: 48px !important;
+    color: var(--rt) !important;
+}
+
+/* NEGRITA, CURSIVA Y SUBRAYADO */
+#sempiternus-expediente .byj b {
+    font-weight: 600 !important;
+    color: var(--rt) !important;
+}
+
+#sempiternus-expediente .byj i {
+    font-family: 'Instrument Serif',serif !important;
+    font-size: 1.06em !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    color: var(--rt) !important;
+}
+
+#sempiternus-expediente .byj u {
+    font-family: 'Instrument Serif',serif !important;
+    font-size: 1.06em !important;
+    line-height: 1 !important;
+    letter-spacing: .8px !important;
+    text-decoration: underline 2px var(--rt) !important;
+    text-underline-offset: 4px !important;
+}
+
+/* DOS COLUMNAS (una sola si no hay ancho) */
+#sempiternus-expediente .byj .byj-2 {
+    columns: 2 190px !important;
+    column-gap: 28px !important;
+    column-rule: 1px solid rgba(128,128,128,.28) !important;
+}
+
+#sempiternus-expediente .byj .byj-2 p:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* TÍTULOS DE SECCIÓN */
+#sempiternus-expediente .byj .byj-h {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin: 26px 0 16px !important;
+    font-family: 'Instrument Serif',serif !important;
+    font-size: 23px !important;
+    font-style: italic !important;
+    line-height: 1 !important;
+    text-transform: lowercase !important;
+    color: var(--rt) !important;
+}
+
+#sempiternus-expediente .byj .byj-h:first-child {
+    margin-top: 4px !important;
+}
+
+#sempiternus-expediente .byj .byj-h s {
+    flex: 1 !important;
+    height: 1px !important;
+    background: var(--rt) !important;
+    text-decoration: none !important;
+}
+
+/* DATOS NUMERADOS */
+#sempiternus-expediente .byj .byj-d {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+}
+
+#sempiternus-expediente .byj .byj-d em {
+    float: left !important;
+    margin: 1px 8px 0 0 !important;
+    font-family: 'Instrument Serif',serif !important;
+    font-size: 36px !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    line-height: 34px !important;
+    color: var(--rt) !important;
+}
+
+/* SELECCIÓN CON EL RATÓN */
+#sempiternus-expediente .byj::selection,
+#sempiternus-expediente .byj *::selection {
+    background: var(--rt) !important;
+    color: #fff !important;
+}
+
+body.night #sempiternus-expediente .byj::selection,
+body.night #sempiternus-expediente .byj *::selection {
+    color: #161616 !important;
+}
