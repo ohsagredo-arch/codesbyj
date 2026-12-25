@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap');
+
+/* COLORES: modo claro */
+#sempiternus-expediente .dv {
+    --rt: #6d6287;
+    --fuerte: #1c1c1c;
+    --linea: rgba(0, 0, 0, .16);
+}
+
+/* COLORES: modo oscuro */
+body.night #sempiternus-expediente .dv {
+    --rt: #a99dc8;
+    --fuerte: #f2f2f2;
+    --linea: rgba(255, 255, 255, .15);
+}
+
+/* MARCADOR: --fila es la altura de cada fila */
+#sempiternus-expediente .dv {
+    --fila: 52px;
+    --cuerpo: 34px;
+    text-align: left !important;
+    hyphens: manual !important;
+    interpolate-size: allow-keywords;
+}
+
+/* Siete filas en vez de seis */
+#sempiternus-expediente .dv.dv-7 {
+    --fila: 44px;
+    --cuerpo: 29px;
+}
+
+#sempiternus-expediente .dv details {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--linea) !important;
+}
+
+#sempiternus-expediente .dv details:last-child {
+    border-bottom: 0 !important;
+}
+
+/* FILA */
+#sempiternus-expediente .dv summary {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+    height: var(--fila) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Archivo', sans-serif !important;
+    line-height: 1 !important;
+    list-style: none !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    color: var(--fuerte) !important;
+}
+
+#sempiternus-expediente .dv summary::-webkit-details-marker {
+    display: none !important;
+}
+
+/* Línea que cruza la fila al pasar el ratón */
+#sempiternus-expediente .dv summary::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: -1px !important;
+    width: 100% !important;
+    height: 2px !important;
+    background: var(--rt) !important;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+#sempiternus-expediente .dv summary:hover::after,
+#sempiternus-expediente .dv summary:focus-visible::after,
+#sempiternus-expediente .dv details[open] > summary::after {
+    transform: scaleX(1);
+}
+
+#sempiternus-expediente .dv summary:focus {
+    outline: none !important;
+}
+
+/* Título: estrecho en reposo, se ensancha al pasar el ratón */
+#sempiternus-expediente .dv .dv-t {
+    flex: 1 !important;
+    min-width: 0 !important;
+    font-size: var(--cuerpo) !important;
+    font-weight: 800 !important;
+    font-stretch: 62%;
+    letter-spacing: -.3px !important;
+    word-spacing: 2px !important;
+    white-space: nowrap !important;
+    transition: font-stretch .45s cubic-bezier(.2, .8, .2, 1), color .25s ease;
+}
+
+#sempiternus-expediente .dv summary:hover .dv-t,
+#sempiternus-expediente .dv summary:focus-visible .dv-t,
+#sempiternus-expediente .dv details[open] > summary .dv-t {
+    font-stretch: 100%;
+    color: var(--rt) !important;
+}
+
+/* Resultado */
+#sempiternus-expediente .dv .dv-l {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    color: var(--fuerte) !important;
+    opacity: .7;
+}
+
+#sempiternus-expediente .dv .dv-r {
+    min-width: 46px !important;
+    font-size: var(--cuerpo) !important;
+    font-weight: 800 !important;
+    font-stretch: 62%;
+    font-variant-numeric: tabular-nums !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+}
+
+/* La altura: cambia al abrir la fila */
+#sempiternus-expediente .dv .dv-no { display: none !important; }
+#sempiternus-expediente .dv details[open] > summary .dv-no { display: inline !important; }
+#sempiternus-expediente .dv details[open] > summary .dv-si { display: none !important; }
+
+/* DESPLEGABLE */
+#sempiternus-expediente .dv details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height .45s cubic-bezier(.2, .8, .2, 1), content-visibility .45s allow-discrete;
+}
+
+#sempiternus-expediente .dv details[open]::details-content {
+    height: auto;
+}
+
+#sempiternus-expediente .dv .dv-x {
+    position: relative !important;
+    padding: 20px 0 26px 30px !important;
+}
+
+/* La línea que se desvía */
+#sempiternus-expediente .dv .dv-x::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 4px !important;
+    top: 24px !important;
+    bottom: 28px !important;
+    width: 14px !important;
+    background: var(--rt) !important;
+    --curva: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 100' preserveAspectRatio='none'%3E%3Cpath d='M4 0V26C4 38 10 40 10 50S4 64 4 76V100' fill='none' stroke='%23000' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    -webkit-mask: var(--curva) 0 0 / 100% 100% no-repeat;
+    mask: var(--curva) 0 0 / 100% 100% no-repeat;
+}
+
+#sempiternus-expediente .dv p {
+    margin: 0 0 13px !important;
+    padding: 0 !important;
+    text-align: left !important;
+}
+
+#sempiternus-expediente .dv .dv-x > :last-child {
+    margin-bottom: 0 !important;
+}
+
+#sempiternus-expediente .dv b {
+    font-weight: 600 !important;
+    color: var(--rt) !important;
+}
+
+/* FRASE GRANDE */
+#sempiternus-expediente .dv .dv-f {
+    margin: 20px 0 !important;
+    font-family: 'Archivo', sans-serif !important;
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    font-stretch: 70%;
+    line-height: 1.08 !important;
+    letter-spacing: -.2px !important;
+    text-wrap: balance;
+    color: var(--fuerte) !important;
+}
+
+/* DATOS Y PUNTUACIONES */
+#sempiternus-expediente .dv .dv-d {
+    display: flex !important;
+    gap: 14px !important;
+    align-items: baseline !important;
+}
+
+#sempiternus-expediente .dv .dv-d > em {
+    flex: 0 0 42px !important;
+    font-family: 'Archivo', sans-serif !important;
+    font-size: 23px !important;
+    font-style: normal !important;
+    font-weight: 800 !important;
+    font-stretch: 62%;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    color: var(--rt) !important;
+}
+
+#sempiternus-expediente .dv .dv-s {
+    margin: 20px 0 8px !important;
+    font-family: 'Archivo', sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    font-stretch: 70%;
+    line-height: 1 !important;
+    color: var(--fuerte) !important;
+}
+
+#sempiternus-expediente .dv .dv-x > .dv-s:first-child {
+    margin-top: 0 !important;
+}
+
+/* BARRA DE SCROLL: color del rango */
+#sempiternus-expediente .sempt-expt-x:has(> .dv)::-webkit-scrollbar-thumb {
+    background: #6d6287 !important;
+}
+
+body.night #sempiternus-expediente .sempt-expt-x:has(> .dv)::-webkit-scrollbar-thumb {
+    background: #a99dc8 !important;
+}
+
+/* SELECCIÓN CON EL RATÓN */
+#sempiternus-expediente .dv *::selection {
+    background: var(--rt) !important;
+    color: #fff !important;
+}
+
+body.night #sempiternus-expediente .dv *::selection {
+    color: #161616 !important;
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+    #sempiternus-expediente .dv { --cuerpo: 26px; }
+    #sempiternus-expediente .dv.dv-7 { --cuerpo: 23px; }
+    #sempiternus-expediente .dv .dv-l { display: none !important; }
+    #sempiternus-expediente .dv .dv-r { min-width: 0 !important; }
+    #sempiternus-expediente .dv summary:hover .dv-t,
+    #sempiternus-expediente .dv details[open] > summary .dv-t { font-stretch: 72%; }
+    #sempiternus-expediente .dv .dv-x { padding-left: 24px !important; }
+    #sempiternus-expediente .dv .dv-f { font-size: 21px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sempiternus-expediente .dv *,
+    #sempiternus-expediente .dv *::after,
+    #sempiternus-expediente .dv details::details-content { transition: none !important; }
+}
