@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap');
+
+/* COLORES: modo claro */
+#sempiternus-expediente .vo {
+    --rt: #6d6287;
+    --fuerte: #1c1c1c;
+    --linea: rgba(0, 0, 0, .13);
+    --caja: var(--bckg-2, #e9e9e9);
+}
+
+/* COLORES: modo oscuro */
+body.night #sempiternus-expediente .vo {
+    --rt: #a99dc8;
+    --fuerte: #ececec;
+    --linea: rgba(255, 255, 255, .12);
+    --caja: var(--bckg-2, #151515);
+}
+
+#sempiternus-expediente .vo {
+    text-align: left !important;
+    hyphens: manual !important;
+}
+
+#sempiternus-expediente .vo p {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    text-align: left !important;
+    text-wrap: pretty;
+}
+
+/* LO QUE NO CUENTA: el único uso del color en el texto */
+#sempiternus-expediente .vo b {
+    font-weight: 500 !important;
+    color: var(--rt) !important;
+}
+
+/* VERSIÓN OFICIAL: al pasar el ratón se tacha y sale la real */
+#sempiternus-expediente .vo .vo-v {
+    display: grid !important;
+    outline: none !important;
+    cursor: default !important;
+}
+
+#sempiternus-expediente .vo .vo-v > span {
+    grid-area: 1 / 1 !important;
+    justify-self: start !important;
+    transition: opacity .3s ease, transform .4s cubic-bezier(.2, .8, .2, 1), background-size .35s ease;
+}
+
+#sempiternus-expediente .vo .vo-v .vo-o span {
+    background: linear-gradient(currentColor, currentColor) 0 56% / 0 1px no-repeat;
+    transition: background-size .35s ease;
+}
+
+#sempiternus-expediente .vo .vo-v .vo-r {
+    opacity: 0;
+    transform: translateY(7px);
+    color: var(--rt) !important;
+}
+
+#sempiternus-expediente .vo :is(.vo-a, .vo-f):is(:hover, :focus) .vo-o span {
+    background-size: 100% 1px;
+}
+
+#sempiternus-expediente .vo :is(.vo-a, .vo-f):is(:hover, :focus) .vo-o {
+    opacity: 0;
+    transition-delay: .35s;
+}
+
+#sempiternus-expediente .vo :is(.vo-a, .vo-f):is(:hover, :focus) .vo-r {
+    opacity: 1;
+    transform: none;
+    transition-delay: .45s;
+}
+
+/* Punto que avisa de que hay otra versión */
+#sempiternus-expediente .vo :is(.vo-a, .vo-f) {
+    position: relative !important;
+    padding-right: 24px !important;
+}
+
+#sempiternus-expediente .vo :is(.vo-a, .vo-f)::after {
+    content: "" !important;
+    position: absolute !important;
+    right: 2px !important;
+    top: 50% !important;
+    box-sizing: border-box !important;
+    width: 8px !important;
+    height: 8px !important;
+    margin-top: -4px !important;
+    border: 1.5px solid var(--rt) !important;
+    border-radius: 50% !important;
+    background: transparent;
+    transition: background .3s ease .3s;
+}
+
+#sempiternus-expediente .vo .vo-a::after { top: 11px !important; }
+#sempiternus-expediente .vo .vo-f:first-child::after { margin-top: -9px !important; }
+
+#sempiternus-expediente .vo :is(.vo-a, .vo-f):is(:hover, :focus)::after {
+    background: var(--rt);
+}
+
+/* APERTURA */
+#sempiternus-expediente .vo .vo-a {
+    margin: 2px 0 14px !important;
+    padding: 0 0 18px !important;
+    border-bottom: 1px solid var(--linea) !important;
+    outline: none !important;
+}
+
+#sempiternus-expediente .vo .vo-a .vo-v {
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-size: 25px !important;
+    font-weight: 500 !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.4px !important;
+    text-wrap: balance;
+    color: var(--fuerte) !important;
+}
+
+#sempiternus-expediente .vo .vo-a .vo-e {
+    margin-bottom: 8px !important;
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0 !important;
+    color: inherit !important;
+}
+
+/* CAPÍTULOS: el título se queda arriba mientras lees */
+#sempiternus-expediente .vo .vo-h {
+    position: sticky !important;
+    top: -20px !important;
+    z-index: 1 !important;
+    margin: 0 !important;
+    padding: 13px 0 9px !important;
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.2px !important;
+    color: var(--fuerte) !important;
+    background: var(--caja) !important;
+}
+
+#sempiternus-expediente .vo section {
+    margin: 0 !important;
+    padding: 0 0 12px !important;
+}
+
+/* FICHA DE DATOS OFICIALES */
+#sempiternus-expediente .vo .vo-f {
+    display: grid !important;
+    grid-template-columns: 104px 1fr !important;
+    align-items: baseline !important;
+    padding: 9px 24px 9px 0 !important;
+    border-bottom: 1px solid var(--linea) !important;
+    outline: none !important;
+    cursor: default !important;
+}
+
+#sempiternus-expediente .vo .vo-f:first-child {
+    padding-top: 0 !important;
+}
+
+#sempiternus-expediente .vo .vo-f .vo-v {
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -.2px !important;
+    color: var(--fuerte) !important;
+}
+
+/* APARTADOS: nombre a la izquierda, texto a la derecha */
+#sempiternus-expediente .vo .vo-g {
+    display: grid !important;
+    grid-template-columns: 104px 1fr !important;
+    align-items: start !important;
+    padding: 18px 0 8px !important;
+    border-bottom: 1px solid var(--linea) !important;
+}
+
+#sempiternus-expediente .vo .vo-g:last-child {
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+}
+
+#sempiternus-expediente .vo .vo-g > span {
+    position: sticky !important;
+    top: 18px !important;
+    padding-right: 14px !important;
+    font-family: 'Bricolage Grotesque', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 18.7px !important;
+    color: var(--fuerte) !important;
+}
+
+#sempiternus-expediente .vo .vo-g p {
+    margin-bottom: 9px !important;
+}
+
+/* BARRA DE SCROLL */
+#sempiternus-expediente .sempt-expt-x:has(> .vo)::-webkit-scrollbar-thumb {
+    background: #6d6287 !important;
+}
+
+/* SELECCIÓN CON EL RATÓN */
+#sempiternus-expediente .vo *::selection {
+    background: var(--rt) !important;
+    color: var(--caja) !important;
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+    #sempiternus-expediente .vo .vo-a .vo-v:not(.vo-e) { font-size: 21px !important; }
+    #sempiternus-expediente .vo .vo-f,
+    #sempiternus-expediente .vo .vo-g { grid-template-columns: 1fr !important; }
+    #sempiternus-expediente .vo .vo-g > span { position: static !important; margin-bottom: 8px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sempiternus-expediente .vo * { transition: none !important; }
+}
