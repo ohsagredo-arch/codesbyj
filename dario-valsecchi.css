@@ -243,7 +243,7 @@ body.night #sempiternus-expediente .ta {
     counter-reset: pieza !important;
 }
 
-#sempiternus-expediente .ta section {
+#sempiternus-expediente .ta .ta-h .ta-t {
     counter-increment: pieza !important;
 }
 
@@ -546,13 +546,19 @@ body.night #sempiternus-expediente .ta {
 
 /* La anguila cierra la historia: el último capítulo abre columna,
    su último párrafo ocupa la siguiente y empuja el sello hasta el pie */
-#sempiternus-expediente .ta.ta-hz section:last-of-type,
+#sempiternus-expediente .ta.ta-hz section:last-of-type .ta-t:last-of-type,
 #sempiternus-expediente .ta.ta-hz section:last-of-type p:last-of-type {
     -webkit-column-break-before: always !important;
     break-before: column !important;
 }
 
-#sempiternus-expediente .ta.ta-hz section:last-of-type:not(:first-child) {
+/* Si dos capítulos quedan en el mismo bloque, se separan igual */
+#sempiternus-expediente .ta.ta-hz .ta-t:not(:first-child) {
+    margin-top: 12px !important;
+}
+
+#sempiternus-expediente .ta.ta-hz section:last-of-type:not(:first-child):has(> .ta-t:first-child:last-of-type),
+#sempiternus-expediente .ta.ta-hz section:last-of-type .ta-t:last-of-type {
     margin-top: 0 !important;
 }
 
