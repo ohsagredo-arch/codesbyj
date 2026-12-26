@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@1,400&family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@1,400&family=Inter:wght@400;500;600&display=swap');
 
 /* LETRA DE LOS TÍTULOS: dibujada a medida, solo minúsculas */
 @font-face {
@@ -66,17 +66,17 @@ body.night .byjrol {
 /* CAJA: contorno fino del rango y margen que cambia con el modo */
 .byjrol {
     box-sizing: border-box !important;
-    width: 460px !important;
+    width: 520px !important;
     max-width: calc(100% - 16px) !important;
     margin: 12px auto !important;
-    padding: 34px 36px 32px !important;
+    padding: 36px 40px 34px !important;
     border: 1px solid var(--rt) !important;
     border-radius: 26px !important;
     box-shadow: inset 0 0 0 2px var(--margen) !important;
     background: var(--fondo) !important;
-    font-family: 'Poppins', sans-serif !important;
-    font-size: 11.5px !important;
-    line-height: 19.5px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12.5px !important;
+    line-height: 20px !important;
     color: var(--texto) !important;
 }
 
@@ -87,7 +87,7 @@ body.night .byjrol {
 /* TÍTULO */
 .byjrol .rol-t {
     margin: 0 0 10px !important;
-    font-family: 'Tinta byj', 'Poppins', cursive !important;
+    font-family: 'Tinta byj', cursive !important;
     font-size: 34px !important;
     font-weight: 400 !important;
     line-height: 40px !important;
@@ -116,9 +116,24 @@ body.night .byjrol {
 .byjrol .rol-d {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 0 16px !important;
-    margin: 0 0 20px !important;
+    gap: 0 !important;
+    margin: 0 0 20px -36px !important;
+    clip-path: inset(0 0 0 36px);
     color: var(--fuerte) !important;
+}
+
+/* Onda de tinta entre dato y dato; la primera de cada línea no se ve */
+.byjrol .rol-d > span::before {
+    --onda: url("data:image/webp;base64,UklGRtoBAABXRUJQVlA4WAoAAAAQAAAAPwAAIwAAQUxQSIcBAAARkAPZtmlb69zzbNt+37ZtK7IRWZFt27ZtRbZtG5fzY++19/0vellETADlP/oWqly1THieSR5y1goArtsT0vJCxb0OMG3T/P43c6oTiufi3GKU8FMx10P9QbI7FmOLyiTovB6mrwewX6G2UwvO+ulK/wI04QU8BPf1gVNOEbabeizHgXMGbwyYB6tZiKq9FmGRoaUvgDbETvghcw4y6N+sZyKM15H0Gbhr8uZC3o+kxT6LMFbNOAigJ7ETf8n2ELOBXYTRSr0APPPmTYPUmsWhDg4R+ikU/wagP7E938rmEb+vU+Roy0p4DOCFP68RpNZkBertEOBHZUbuLQDoQvwtslWk3OybAJ8rivxH/QSA0xZerFViy1Gjsq8E+N7VQpQ2/AX+/ZhB/CGQziCdmY8EwLMzD1wQ2uqR4hnJyxAtlHhZxPzWnFTvSdqR5uDDCreKk/I60RbSbo6wMV4P8ib1Al//uRWqj6jAsk///NjX3oe0ljpu/bIkgtzrWaBy5UI+pN/TpHxbAFZQOCAsAAAAUAMAnQEqQAAkAD61WqhPpyUjoiKoAOAWiWkAABPxjh8IRYAA/vXko4gAAAA=");
+    content: "" !important;
+    display: inline-block !important;
+    width: 16px !important;
+    height: 9px !important;
+    margin: 0 10px !important;
+    vertical-align: 0 !important;
+    background: var(--rt) !important;
+    -webkit-mask: var(--onda) center / contain no-repeat;
+    mask: var(--onda) center / contain no-repeat;
 }
 
 .byjrol .rol-d > br,
@@ -197,6 +212,8 @@ body.night .byjrol {
     --m: color-mix(in srgb, var(--rt) 48%, transparent);
     margin: 0 -1px !important;
     padding: 0 3px !important;
+    border: 0 !important;
+    box-shadow: none !important;
     text-decoration: none !important;
     -webkit-hyphens: manual !important;
     hyphens: manual !important;
