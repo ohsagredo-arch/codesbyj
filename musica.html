@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>música byj</title>
+<!-- Reproductor de las tablas de rol. Uso: musica.html#ENLACE-DE-YOUTUBE
+     Se dibuja en negro sobre blanco; la tabla le pone el color del rango. -->
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+#r { position: absolute; inset: 2px 3px auto 3px; height: 14px; display: flex; align-items: center; gap: 8px; }
+#b { flex: none; box-sizing: content-box; width: 8px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer; }
+#b::before { content: ""; display: block; width: 8px; height: 10px; margin: 2px 0; background: #000; clip-path: polygon(0 0, 100% 50%, 100% 50%, 0 100%); }
+#b.on::before { clip-path: polygon(0 0, 32% 0, 32% 100%, 68% 100%, 68% 0, 100% 0, 100% 100%, 0 100%); }
+#b.espera { animation: late .8s infinite alternate; }
+#b:focus-visible { outline: 1px solid #000; outline-offset: -1px; }
+@keyframes late { to { opacity: .3; } }
+#l { flex: 1; position: relative; height: 14px; margin-right: 3px; cursor: pointer; touch-action: none; }
+#l::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: #000; opacity: .35; }
+#h { position: absolute; left: 0; top: 7px; height: 1px; width: 0; background: #000; }
+#p { position: absolute; left: 0; top: 5px; width: 5px; height: 5px; margin-left: -1px; border-radius: 50%; background: #000; }
+#v { position: absolute; top: 60px; left: 0; width: 200px; height: 200px; }
+</style>
+</head>
+<body>
+<div id="r"><button id="b" aria-label="Reproducir"></button><div id="l"><div id="h"></div><div id="p"></div></div></div>
+<div id="v"><div id="yt"></div></div>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, b = $('b'), l = $('l');
+  var dato = decodeURIComponent(location.hash.slice(1));
+  var m = dato.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || dato.match(/^([\w-]{11})$/);
+  var id = m && m[1], pl = null, listo = false, quiere = false, falla = false, yo = Math.random();
+  var canal = window.BroadcastChannel ? new BroadcastChannel('musica-byj') : null;
+
+  function pinta(f) { f = Math.max(0, Math.min(1, f || 0)); $('h').style.width = f * 100 + '%'; $('p').style.left = 'calc(' + f * 100 + '% - ' + f * 3 + 'px)'; }
+  function estado(on, espera) { b.className = (on ? 'on' : '') + (espera ? ' espera' : ''); b.setAttribute('aria-label', on ? 'Pausar' : 'Reproducir'); }
+  function sonando() { return listo && pl.getPlayerState() === 1; }
+
+  function carga() {
+    if (pl || !id) return;
+    pl = {};
+    window.onYouTubeIframeAPIReady = function () {
+      pl = new YT.Player('yt', {
+        width: 200, height: 200, videoId: id,
+        playerVars: { controls: 0, playsinline: 1, rel: 0, disablekb: 1 },
+        events: {
+          onReady: function () { listo = true; if (quiere) pl.playVideo(); },
+          onStateChange: function (e) {
+            if (e.data === 1) { estado(true); if (canal) canal.postMessage(yo); }
+            else if (e.data === 3) estado(true, true);
+            else if (e.data === 0) { quiere = false; estado(false); pl.stopVideo(); pinta(0); }
+            else if (e.data === 2) estado(false);
+          },
+          onError: function () { falla = true; quiere = false; estado(false); }
+        }
+      });
+    };
+    var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  }
+
+  b.onclick = function () {
+    if (!id) return;
+    if (falla) { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
+    if (sonando()) { quiere = false; pl.pauseVideo(); return; }
+    quiere = true; estado(false, true); carga(); if (listo) pl.playVideo();
+  };
+  b.onpointerenter = carga;
+
+  l.onpointerdown = function (e) {
+    if (!listo || !pl.getDuration()) return;
+    var c = l.getBoundingClientRect(), f = (e.clientX - c.left) / c.width;
+    pinta(f); pl.seekTo(f * pl.getDuration(), true);
+  };
+  setInterval(function () { if (sonando()) pinta(pl.getCurrentTime() / pl.getDuration()); }, 250);
+  if (canal) canal.onmessage = function (e) { if (e.data !== yo && listo) { quiere = false; pl.pauseVideo(); } };
+})();
+</script>
+</body>
+</html>
