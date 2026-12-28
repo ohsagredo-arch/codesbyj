@@ -1,16 +1,25 @@
-/* EL MÓVIL DE DARIO, por byj: enseña la versión clara o la oscura según el modo del foro */
-.movilbyj { text-align: center !important; }
-.movilbyj br { display: none !important; }
+/* EL MÓVIL DE DARIO, por byj: un solo móvil que pasa de claro a oscuro sin reiniciarse */
+.movilbyj2 { text-align: center !important; }
+.movilbyj2 br { display: none !important; }
 
-.movilbyj iframe {
+/* Tamaño: 600 de largo. No cambies solo uno: los tres números van juntos */
+.movilbyj2 iframe {
     display: inline-block !important;
-    width: 400px !important;
-    max-width: 100% !important;
-    height: 824px !important;
+    width: 292px !important;
+    height: 600px !important;
+    max-width: none !important;
     border: 0 !important;
     background: transparent !important;
+    color-scheme: normal !important;
 }
 
+/* De noche es 20 px más ancho (no se nota): así sabe el móvil que tiene que ponerse oscuro */
+body.night .movilbyj2 iframe { width: 312px !important; }
+
+/* Código anterior, por si ya estaba pegado en algún tema */
+.movilbyj { text-align: center !important; }
+.movilbyj br { display: none !important; }
+.movilbyj iframe { display: inline-block !important; width: 400px !important; max-width: 100% !important; height: 824px !important; border: 0 !important; background: transparent !important; }
 .movilbyj iframe.noche { display: none !important; }
 body.night .movilbyj iframe.noche { display: inline-block !important; }
 body.night .movilbyj iframe.dia { display: none !important; }
