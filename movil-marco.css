@@ -1,0 +1,16 @@
+/* EL MÓVIL DE DARIO, por byj: enseña la versión clara o la oscura según el modo del foro */
+.movilbyj { text-align: center !important; }
+.movilbyj br { display: none !important; }
+
+.movilbyj iframe {
+    display: inline-block !important;
+    width: 400px !important;
+    max-width: 100% !important;
+    height: 824px !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.movilbyj iframe.noche { display: none !important; }
+body.night .movilbyj iframe.noche { display: inline-block !important; }
+body.night .movilbyj iframe.dia { display: none !important; }
